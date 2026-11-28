@@ -1,0 +1,74 @@
+[
+  {
+    "id": "pack_awaken_os",
+    "name": "Awaken OS",
+    "source_file": "Awaken OS (2).zip",
+    "slots": [
+      "3283590144bb63817cd9f1fd970305c67ecdb87e64b0e39a4525b91ba2bd6137",
+      "a92405e86b952eda9a52e578afffa78311b536ae9a49b97c0c1caedd7ee679f8",
+      "3283590144bb63817cd9f1fd970305c67ecdb87e64b0e39a4525b91ba2bd6137",
+      "2e88586d11310a3710ce2e7dbbcb58942152f75945e98e06b89ef11c56a99b1c"
+    ],
+    "image_sha256": "1ec9c51126407234bdf971ac7345d479911f68e6e18c65d4028a4eb0ce006df6"
+  },
+  {
+    "id": "pack_cherish_os",
+    "name": "Cherish OS",
+    "source_file": "Cherish OS .zip",
+    "slots": [
+      "cae60fd5bd2d90d95dd0940caa0f098eb8c44053112a5a4afc1c7c36879968bc",
+      "a92405e86b952eda9a52e578afffa78311b536ae9a49b97c0c1caedd7ee679f8",
+      "cae60fd5bd2d90d95dd0940caa0f098eb8c44053112a5a4afc1c7c36879968bc",
+      "2e88586d11310a3710ce2e7dbbcb58942152f75945e98e06b89ef11c56a99b1c"
+    ],
+    "image_sha256": "90c24b148f66a9d224ad693eb97b9a11b27d230146014970d4f51bb89715c0bb"
+  },
+  {
+    "id": "pack_endgame",
+    "name": "Endgame",
+    "source_file": "Endgame.zip",
+    "slots": [
+      "9641cc85d754aec1e5a991a2e77d840c0f03526f3a12808454e7b61d4bbb9e2f",
+      "a92405e86b952eda9a52e578afffa78311b536ae9a49b97c0c1caedd7ee679f8",
+      "9641cc85d754aec1e5a991a2e77d840c0f03526f3a12808454e7b61d4bbb9e2f",
+      "2e88586d11310a3710ce2e7dbbcb58942152f75945e98e06b89ef11c56a99b1c"
+    ],
+    "image_sha256": "4e933c9ad9a42c26d2107358bc7d3affae53ba1c3df790bea4aa1e7783f935d7"
+  },
+  {
+    "id": "pack_google",
+    "name": "Google Splash",
+    "source_file": "Google Splash.zip",
+    "slots": [
+      "1634c11880e771bf2827c864ae4fccd08fb8bde4521a8e2f1c77cdda34774078",
+      "a92405e86b952eda9a52e578afffa78311b536ae9a49b97c0c1caedd7ee679f8",
+      "1634c11880e771bf2827c864ae4fccd08fb8bde4521a8e2f1c77cdda34774078",
+      "2e88586d11310a3710ce2e7dbbcb58942152f75945e98e06b89ef11c56a99b1c"
+    ],
+    "image_sha256": "a7a04529c056ced36a990d9c02c31a6604db739bfddde608369b631ab296a6ac"
+  },
+  {
+    "id": "pack_legion_os",
+    "name": "Legion OS",
+    "source_file": "Legion OS.zip",
+    "slots": [
+      "b3f944835ad6a6f83f5d3dedabf9ef2d6a8a42f29357593e60c62271b0135275",
+      "a92405e86b952eda9a52e578afffa78311b536ae9a49b97c0c1caedd7ee679f8",
+      "b3f944835ad6a6f83f5d3dedabf9ef2d6a8a42f29357593e60c62271b0135275",
+      "2e88586d11310a3710ce2e7dbbcb58942152f75945e98e06b89ef11c56a99b1c"
+    ],
+    "image_sha256": "a6dcb9d89043863027f0501b665058503ac302a5d015fe700ba90cb895d5b84f"
+  },
+  {
+    "id": "pack_octavi_os",
+    "name": "Octavi OS",
+    "source_file": "Octavi OS.zip",
+    "slots": [
+      "4d8a91ba7b2e680382a7772227f97b571ba98d3c3e6484f3dfcd5672018041f6",
+      "a92405e86b952eda9a52e578afffa78311b536ae9a49b97c0c1caedd7ee679f8",
+      "4d8a91ba7b2e680382a7772227f97b571ba98d3c3e6484f3dfcd5672018041f6",
+      "2e88586d11310a3710ce2e7dbbcb58942152f75945e98e06b89ef11c56a99b1c"
+    ],
+    "image_sha256": "aa81dd64983f0af493090140a4a48ed2a0d177667f7c096af8b91c7f1722bdc9"
+  }
+]
