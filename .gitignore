@@ -1,0 +1,4 @@
+# Scratch
+.build-tmp/
+*.log
+*.txt

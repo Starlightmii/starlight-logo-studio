@@ -1,0 +1,86 @@
+#!/sbin/sh
+# Sweet Logo Studio splash installer for TWRP / OrangeFox.
+# Writes logo.img from this zip to the logo partition of a Redmi Note 10 Pro /
+# Pro Max (sweet, sweetin), then reads it back and compares the SHA256.
+# Called by recovery as: update-binary <api> <outfd> <zipfile>
+
+OUTFD=$2
+ZIPFILE=$3
+IMAGE_SIZE=31133696
+IMAGE_BLOCKS=7601
+WORK=/tmp/sweet_logo_studio
+[ "$SLS_TEST" = 1 ] && [ -n "$SLS_WORK" ] && WORK=$SLS_WORK
+
+ui_print() {
+  if [ -n "$OUTFD" ] && [ -e "/proc/self/fd/$OUTFD" ]; then
+    echo "ui_print $1" >> "/proc/self/fd/$OUTFD"
+    echo "ui_print" >> "/proc/self/fd/$OUTFD"
+  else
+    echo "$1"
+  fi
+}
+abort() { ui_print "! $1"; ui_print "! Nothing was written."; rm -rf "$WORK"; exit 1; }
+sha() { sha256sum "$1" 2>/dev/null | cut -c1-64; }
+
+ui_print "Sweet Logo Studio splash installer"
+
+dev=$(getprop ro.product.device 2>/dev/null)
+[ -n "$dev" ] || dev=$(getprop ro.build.product 2>/dev/null)
+case "$dev" in
+  sweet|sweetin|sweet_*|sweetin_*|sweetinpro) ;;
+  *) abort "This zip is for Redmi Note 10 Pro / Pro Max (sweet, sweetin). This device reports '$dev'." ;;
+esac
+
+node=
+if [ "$SLS_TEST" = 1 ] && [ -f "$SLS_NODE" ]; then node=$SLS_NODE; fi
+if [ -z "$node" ]; then
+  for n in /dev/block/bootdevice/by-name/logo /dev/block/by-name/logo; do
+    [ -e "$n" ] && node=$(readlink -f "$n") && [ -b "$node" ] && break
+    node=
+  done
+fi
+[ -n "$node" ] || abort "Logo partition not found."
+
+rm -rf "$WORK"; mkdir -p "$WORK" || abort "Cannot create $WORK"
+unzip -o -p "$ZIPFILE" logo.img > "$WORK/logo.img" 2>/dev/null || abort "Cannot read logo.img from the zip."
+unzip -o -p "$ZIPFILE" logo.img.sha256 > "$WORK/logo.img.sha256" 2>/dev/null || abort "Cannot read logo.img.sha256 from the zip."
+size=$(wc -c < "$WORK/logo.img" | tr -d ' ')
+[ "$size" = "$IMAGE_SIZE" ] || abort "logo.img is $size bytes; expected $IMAGE_SIZE."
+magic=$(dd if="$WORK/logo.img" bs=1 skip=16384 count=8 2>/dev/null)
+[ "$magic" = 'LOGO!!!!' ] || abort "logo.img has no LOGO!!!! header."
+want=$(cut -c1-64 "$WORK/logo.img.sha256")
+have=$(sha "$WORK/logo.img")
+[ -n "$want" ] && [ "$want" = "$have" ] || abort "logo.img checksum does not match."
+
+# Keep what is on the partition now, so a failed write can be undone.
+dd if="$node" of="$WORK/before.img" bs=4096 count=$IMAGE_BLOCKS 2>/dev/null || abort "Cannot read the logo partition."
+before=$(sha "$WORK/before.img")
+if [ "$before" = "$want" ]; then
+  ui_print "This logo is already on the partition."
+  rm -rf "$WORK"; exit 0
+fi
+if [ "$SLS_TEST" != 1 ] && [ -d /sdcard ] && mkdir -p /sdcard/SweetLogoStudio/backup 2>/dev/null; then
+  cp -f "$WORK/before.img" "/sdcard/SweetLogoStudio/backup/before_recovery_$(date +%Y%m%d_%H%M%S).img" 2>/dev/null \
+    && ui_print "Saved the previous logo to /sdcard/SweetLogoStudio/backup/"
+fi
+
+ui_print "Writing logo partition..."
+dd if="$WORK/logo.img" of="$node" bs=4096 count=$IMAGE_BLOCKS 2>/dev/null
+sync
+dd if="$node" of="$WORK/readback.img" bs=4096 count=$IMAGE_BLOCKS 2>/dev/null
+if [ "$(sha "$WORK/readback.img")" = "$want" ]; then
+  ui_print "Verified. The new logo shows on the next boot."
+  rm -rf "$WORK"; exit 0
+fi
+
+ui_print "! Readback did not match. Putting the previous logo back..."
+dd if="$WORK/before.img" of="$node" bs=4096 count=$IMAGE_BLOCKS 2>/dev/null
+sync
+dd if="$node" of="$WORK/readback.img" bs=4096 count=$IMAGE_BLOCKS 2>/dev/null
+if [ "$(sha "$WORK/readback.img")" = "$before" ]; then
+  ui_print "! Previous logo restored and verified."
+else
+  ui_print "! Restore did not verify. Android still boots; flash your backup with fastboot flash logo."
+fi
+rm -rf "$WORK"
+exit 1

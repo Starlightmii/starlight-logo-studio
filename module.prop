@@ -1,0 +1,7 @@
+id=sweet_logo_studio
+name=Sweet Logo Studio
+version=v2.2.0
+versionCode=220
+banner=banner.png
+author=starlight & Behruz
+description=Custom device boot logo & boot animation manager for Redmi Note 10 Pro/Pro Max (sweet/sweetin). Applies a static logo or a boot animation; works on any ROM and any root manager.
